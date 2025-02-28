@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artists</title>
+  <link rel="stylesheet" href="/static/artists.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="/"><img id="navimg" src="/static/images/Group 4.svg" alt="Groupie-Tracker">
+      </a></div>
+    <ul>
+      <li><a id="home" href="/">Home</a></li>
+      <li><a id="artists" href="">Artists</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="cards">
+      {{ range . }}
+      <a class="artist" style="text-decoration: none;" href="/artists/{{ .ID }}">
+        <button class="card">
+
+          {{ if eq .ID 21 }}
+          <img src="/static/images/1728483989472.jpeg" alt="Id:21">
+
+          <div class="cardname"><span>
+              {{ .Name }}
+            </span></div>
+
+          <div class="carddate"><span>
+              {{ .CreationDate }}
+            </span></div>
+
+          {{ else }}
+
+          <img src="{{ .Image }}" alt="">
+
+          <div class="cardname"><span>
+              {{ .Name }}
+            </span></div>
+
+          <div class="carddate"><span>
+              {{ .CreationDate }}
+            </span></div>
+          {{ end }}
+        </button>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</body>
+
+</html>

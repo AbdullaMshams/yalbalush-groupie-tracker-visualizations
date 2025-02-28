@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Name }}</title>
+  <link rel="stylesheet" href="/static/artist.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="/"><img id="navimg" src="/static/images/Group 4.svg" alt="Groupie-Tracker"></a>
+    </div>
+    <ul>
+      <li><a id="home" href="/">Home</a></li>
+      <li><a id="artists" href="/artists">Artists</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="left">
+      <div class="upleft">
+        <div class="arrow">
+          <a class="back" href="/artists"></a>
+        </div>
+        <div class="id">
+          <span>{{ .ID }}</span>
+        </div>
+      </div>
+      <div class="card">
+        {{ if eq .ID 21 }}
+        <img class="fawaz" src="/static/images/1728483989472.jpeg" alt="Image for ID 21">
+        {{ else }}
+        <img src="{{ .Image }}" alt="{{ .Name }}">
+        {{ end }}
+      </div>
+      <div class="downleft">
+        <div class="est">
+          <span>est.</span>
+          <p>{{ .CreationDate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="data">
+        <h2>{{ .Name }}</h2>
+
+        <h4>First Album</h4>
+        <p class="fa">{{ .FirstAlbum }}</p>
+        <h3>Members</h3>
+        <div class="main-mem">
+          <ol class="members">
+            {{ range .Members }}
+            <li class="mem">- {{ . }}</li>
+            {{ end }}
+          </ol>
+        </div>
+
+        <h3>Relations</h3>
+        <ol class="relations">
+          {{ range $key, $value := .RelationsData.DatesLocations }}
+          <li class="rel">{{ $key }}: <div class="gap"></div> {{ join $value ", " }}</li>
+          {{ end }}
+        </ol>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

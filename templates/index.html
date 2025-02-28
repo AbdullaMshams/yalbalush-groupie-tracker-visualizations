@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artists</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href=""><img id="navimg" src="/static/images/Group 4.svg" alt="Groupie-Tracker">
+            </a>
+        </div>
+        <ul>
+            <li><a id="home" href="">Home</a></li>
+            <li><a id="artists" href="/artists">Artists</a></li>
+        </ul>
+    </nav>
+
+    <div class="title">
+        <p>Explore Your Favorite Artists</p>
+
+        <h4>All in One Place!</h4>
+    </div>
+
+    <div class="button">
+        <a class="startbutton" href="/artists">Get Started</a>
+    </div>
+
+    <div class="container">
+        <div class="cards">
+            {{ range . }}
+
+            <a href="{{.Locations}}"></a>
+            <div class="card">
+                {{ if eq .ID 21 }}
+
+                <img src="/static/images/1728483989472.jpeg" alt="Image for ID 21">
+
+                <div class="cardname">
+                    <span>{{ .Name }}</span>
+                </div>
+
+                <div class="carddate">
+                    <span>{{ .CreationDate }}</span>
+                </div>
+
+                {{ else }}
+
+                <img src="{{ .Image }}" alt="">
+
+                <div class="cardname">
+                    <span>{{ .Name }}</span>
+                </div>
+
+                <div class="carddate">
+                    <span>{{ .CreationDate }}</span>
+                </div>
+
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>
+    </div>
+
+    <div class="container-2">
+        <div class="cards-2">
+            {{ range . }}
+            <div class="card">
+                {{ if eq .ID 21 }}
+
+                <img src="/static/images/1728483989472.jpeg" alt="Image for ID 21">
+
+                <div class="cardname">
+                    <span>{{ .Name }}</span>
+                </div>
+
+                <div class="carddate">
+                    <span>{{ .CreationDate }}</span>
+                </div>
+
+                {{ else }}
+                <img src="{{ .Image }}" alt="">
+
+                <div class="cardname">
+                    <span>{{ .Name }}</span>
+                </div>
+
+                <div class="carddate">
+                    <span>{{ .CreationDate }}</span>
+                </div>
+
+                {{ end }}
+            </div>
+            {{ end }}
+        </div>
+    </div>
+
+    <img class="Llight" src="/static/images/Line 5.png" alt="light">
+    <img class="Rlight" src="/static/images/Line 6.png" alt="light">
+    <!-- <img class="BgLinear" src="/static/images/BG-linear.svg" alt=""> -->
+    <div class="page-container">
+        <div class="BgLinear"></div>
+    </div>
+    <!-- <img class="BgLinear-2" src="/static/images/BG-linear.png" alt=""> -->
+    <div class="page-container-2">
+        <div class="BgLinear-2"></div>
+    </div>
+    <img class="BgColor" src="/static/images/BG.png" alt="">
+    <!-- <img class="circle" src="/static/images/Circle2.svg" alt=""> -->
+
+</body>
+
+</html>
