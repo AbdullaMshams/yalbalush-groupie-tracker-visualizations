@@ -1,0 +1,358 @@
+                            html,
+                            body {
+                                height: 100vh;
+                                /* Set the height to 100% of the viewport */
+                                margin: 0;
+                                /* Remove default margin */
+                            }
+                            
+                            @font-face {
+                                font-family: 'Sansation';
+                                src: url('fonts/Sansation-Bold.woff2') format('woff2'), url('fonts/Sansation-Bold.woff') format('woff'), url('fonts/Sansation-Bold.ttf') format('truetype');
+                                font-weight: bold;
+                                font-style: normal;
+                            }
+                            
+                            @font-face {
+                                font-family: 'Sansation';
+                                /* Name to use in CSS */
+                                src: url('fonts/Sansation-Regular.woff2') format('woff2'), url('fonts/Sansation-Regular.woff') format('woff'), url('fonts/Sansation-Regular.ttf') format('truetype');
+                                /* Fallback formats */
+                                font-weight: normal;
+                                font-style: normal;
+                            }
+                            
+                            @font-face {
+                                font-family: 'poppins';
+                                src: url('fonts/poppins/Poppins-Medium.woff2') format('woff2'), url('fonts/poppins/Poppins-Medium.woff') format('woff'), url('fonts/poppins/Poppins-Medium.ttf') format('truetype');
+                                font-weight: 500;
+                                font-style: normal;
+                            }
+                            
+                            @font-face {
+                                font-family: 'poppins';
+                                /* Name to use in CSS */
+                                src: url('fonts/poppins/Poppins-Regular.woff2') format('woff2'), url('fonts/poppins/Poppins-Regular.woff') format('woff'), url('fonts/poppins/Poppins-Regular.ttf') format('truetype');
+                                /* Fallback formats */
+                                font-weight: 400;
+                                font-style: normal;
+                            }
+                            
+                            body {
+                                background-color: #1f1f1f;
+                            }
+                            
+                            .navbar {
+                                font-family: "poppins";
+                                font-weight: 400;
+                                height: 60px;
+                                width: 90vw;
+                                margin: 0 auto;
+                                margin-top: 65px;
+                                padding-left: 1em;
+                                padding-right: 1em;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                z-index: 1000;
+                            }
+                            
+                            .logo {
+                                padding-top: 2px;
+                            }
+                            
+                            .navbar ul {
+                                /* background-color: #F25306; */
+                                padding-left: 30px;
+                                padding-right: 30px;
+                                list-style: none;
+                                height: 60px;
+                                max-width: 350px;
+                                background: rgba(77, 77, 77, 0.1);
+                                backdrop-filter: blur(5px);
+                                border: rgb(255, 255, 255, 0.08) solid 2px;
+                                border-radius: 70px;
+                                margin-left: 4em;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                            }
+                            
+                            .navbar ul li {
+                                margin-left: 25px;
+                            }
+                            
+                            .navbar ul li a {
+                                margin-right: 6vw;
+                            }
+                            
+                            #artists {
+                                color: #eef7ff;
+                                text-decoration: none;
+                                font-family: "poppins";
+                                font-weight: 500;
+                                margin-right: 6vw;
+                                margin-left: 3vw;
+                                text-shadow: 0 0px 25px rgb(255, 255, 255);
+                            }
+                            
+                            #home {
+                                color: #B0B6BC;
+                                text-decoration: none;
+                                font-family: "poppins";
+                                font-weight: 500;
+                                margin-right: 6vw;
+                                margin-left: 3vw;
+                                transition: text-shadow 0.2s ease;
+                                /* text-shadow: 0 0px 15px rgba(238, 247, 255, 0.8); */
+                            }
+                            
+                            #home:hover {
+                                color: #eef7ff;
+                                text-shadow: 0 0px 25px rgb(255, 255, 255);
+                                transition: text-shadow 0.2s ease;
+                            }
+                            
+                            .container {
+                                padding-top: 100px;
+                                max-width: 1750px;
+                                width: 100%;
+                                margin: 0 auto;
+                                max-height: 100vh;
+                                box-sizing: border-box;
+                            }
+                            
+                            .cards {
+                                display: flex;
+                                /* Enable flexbox layout */
+                                flex-wrap: wrap;
+                                /* Allow items to wrap onto multiple lines */
+                                justify-content: space-around;
+                                /* Distribute space around cards */
+                            }
+                            
+                            .card {
+                                box-sizing: content-box;
+                                /* Include padding and border in the width */
+                                flex: 0 0 auto;
+                                /* Ensure each card doesn't shrink or grow */
+                                width: 305.31px;
+                                height: 402px;
+                                margin: 10px;
+                                margin-top: 40px;
+                                background-color: rgba(77, 77, 77, 0.1);
+                                backdrop-filter: blur(5px);
+                                border: rgb(255, 255, 255, 0.08) solid 2px;
+                                border-radius: 35px;
+                                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                                display: flex;
+                                flex-direction: column;
+                                transition: box-shadow 0.25s, transform 0.25s;
+                                /* Smooth transition for hover effects */
+                            }
+                            
+                            .card:hover {
+                                box-shadow: -15px 0px 50px rgba(255, 214, 0, 0.2), 15px 5px 50px rgba(255, 0, 153, 0.2), 25px -5px 50px rgba(255, 205, 27, 0.2);
+                                /* 0px 10px 10px rgba(255, 0, 153, 0.5),
+              0px 10px 5px rgba(255, 214, 0, 0.5),
+              0px 10px 20px rgba(255, 232, 199, 0.5),
+              0px 10px 20px rgba(255, 205, 27, 0.5); */
+                                transform: translateY(-5px);
+                                cursor: pointer;
+                            }
+                            
+                            .card img {
+                                width: 83%;
+                                border-radius: 23px;
+                                display: flex;
+                                align-self: center;
+                                margin-top: 24px;
+                            }
+                            
+                            .cardname {
+                                font-family: 'Sansation', sans-serif;
+                                font-weight: bold;
+                                color: #EEF7FF;
+                                font-size: 30px;
+                                text-align: left;
+                                margin-top: 16px;
+                                margin-left: 24px;
+                                margin-bottom: 5px;
+                                white-space: nowrap;
+                                /* Prevent line breaks */
+                                overflow: hidden;
+                                /* Hide overflow */
+                                text-overflow: ellipsis;
+                                /* Add ellipsis for overflow text */
+                                max-width: 255px;
+                                /* Adjust based on your layout */
+                                /* display: flex; */
+                            }
+                            
+                            .carddate {
+                                font-family: 'Sansation', sans-serif;
+                                font-weight: bold;
+                                color: #95999E;
+                                font-size: 28px;
+                                text-align: left;
+                                margin-left: 24px;
+                            }
+                            
+                            @media (max-width: 1045px) {
+                                .navbar {
+                                    width: 90vw;
+                                    margin-top: 20px;
+                                    padding: 0 10px;
+                                }
+                            }
+                            
+                            @media (max-width: 825px) {
+                                .navbar {
+                                    width: 90vw;
+                                    margin-top: 20px;
+                                    padding: 0 10px;
+                                }
+                            }
+                            
+                            @media (max-width: 756px) {
+                                .navbar {
+                                    width: 90vw;
+                                    margin-top: 20px;
+                                    padding: 0 10px;
+                                }
+                            }
+                            
+                            @media (max-width: 688px) {
+                                .navbar {
+                                    width: 90vw;
+                                    margin-top: 20px;
+                                    padding: 0 10px;
+                                }
+                            }
+                            
+                            @media (max-width: 619px) {
+                                .navbar {
+                                    width: 90vw;
+                                    margin-top: 20px;
+                                    padding: 0 10px;
+                                }
+                            }
+                            
+                            @media (max-width: 550px) {
+                                .navbar {
+                                    width: 90vw;
+                                    margin-top: 20px;
+                                    padding: 0 10px;
+                                }
+                            }
+                            
+                            @media (max-width: 481px) {
+                                .navbar {
+                                    text-align: center;
+                                    display: block;
+                                    width: 90vw;
+                                    margin-top: 20px;
+                                    padding: 0 10px;
+                                }
+                                .navbar ul {
+                                    margin-left: 0em;
+                                }
+                            }
+                            
+                            @media (max-width: 388px) {
+                                .card {
+                                    width: 225.31px;
+                                    height: 332px;
+                                }
+                            }
+                            
+                            @media (max-width: 337px) {
+                                .navbar {
+                                    text-align: center;
+                                    display: block;
+                                    /* width: 123vw; */
+                                    margin-top: 20px;
+                                    padding: 0 10px;
+                                }
+                                .card {
+                                    width: 225.31px;
+                                    height: 332px;
+                                }
+                            }
+                            /* .circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  animation: ripple 15s infinite;
+  box-shadow: 0px 0px 1px 0px #508fb9;
+  filter: blur(85px);
+}
+
+.small {
+  width: 200px;
+  height: 200px;
+  left: -100px;
+  bottom: -100px;
+}
+
+.medium {
+  width: 400px;
+  height: 400px;
+  left: -200px;
+  bottom: -200px;
+}
+
+.large {
+  width: 600px;
+  height: 600px;
+  left: -300px;
+  bottom: -300px;
+}
+
+.xlarge {
+  width: 800px;
+  height: 800px;
+  left: -400px;
+  bottom: -400px;
+}
+
+.xxlarge {
+  width: 1000px;
+  height: 1000px;
+  left: -500px;
+  bottom: -500px;
+}
+
+.shade1 {
+  opacity: 0.2;
+}
+
+.shade2 {
+  opacity: 0.5;
+}
+
+.shade3 {
+  opacity: 0.7;
+}
+
+.shade4 {
+  opacity: 0.8;
+}
+
+.shade5 {
+  opacity: 0.9;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.8);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(0.8);
+  }
+} */
